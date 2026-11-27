@@ -1,0 +1,61 @@
+.sandbox {
+    padding-top: 2rem;
+}
+
+.sandbox h2 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.sandbox > p {
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.sandbox .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.sandbox .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sandbox .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.sandbox .card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+.sandbox .card p {
+    margin-bottom: 1.5rem;
+    color: rgba(255, 255, 255, 0.8);
+    flex-grow: 1;
+}
+
+
+.sandbox .button {
+    width: 100%; 
+    padding: 12px 20px;
+    font-size: 1.05rem;
+}
+
+#clickCount {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #ffcc00; /* Желтый акцент */
+}
