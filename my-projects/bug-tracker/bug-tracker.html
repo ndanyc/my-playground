@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Баг трекер</title>
+    <link rel="stylesheet" href="src/styles/bug-tracker.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Обертка для центрирования контента -->
+    <div class="app-wrapper">
+        
+        <!-- ЛЕВЫЙ БЛОК (ПРОЕКТЫ) -->
+        <aside class="projects-panel glass-panel">
+            <div class="panel-header">
+                <h2>Мои проекты</h2>
+                <button id="add-project-btn" class="btn-icon" title="Создать проект">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+            <ul class="project-list" id="project-list"></ul>
+            <div class="panel-footer">
+                <a href="../../pages/my-projects.html" class="back-link">
+                    <i class="fa-solid fa-arrow-left"></i> Назад
+                </a>
+            </div>
+        </aside>
+
+        <!-- ПРАВАЯ ЧАСТЬ (ДОСКА) -->
+        <main class="board-area">
+            <header class="board-header">
+                <h1 id="current-project-title">Выберите проект</h1>
+                <div class="header-actions">
+                    <button id="add-bug-btn" class="btn btn-primary">➕ Добавить баг</button>
+                    <button id="theme-toggle" class="theme-btn" title="Сменить тему">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="kanban-board">
+                <section class="kanban-column" data-status="open">
+                    <div class="column-header"><h3>🔴 Открытые</h3><span class="badge" id="count-open">0</span></div>
+                    <div class="cards-container" id="col-open"></div>
+                </section>
+                <section class="kanban-column" data-status="in-progress">
+                    <div class="column-header"><h3>🟡 В работе</h3><span class="badge" id="count-in-progress">0</span></div>
+                    <div class="cards-container" id="col-in-progress"></div>
+                </section>
+                <section class="kanban-column" data-status="closed">
+                    <div class="column-header"><h3>🟢 Закрытые</h3><span class="badge" id="count-closed">0</span></div>
+                    <div class="cards-container" id="col-closed"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

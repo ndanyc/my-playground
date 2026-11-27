@@ -1,0 +1,401 @@
+/* =========================================
+   ПЕРЕМЕННЫЕ И ТЕМЫ
+   ========================================= */
+:root {
+    /* Темная тема (по умолчанию) */
+    --bg-main: #0d1117;
+    --bg-panel: #161b22;
+    --bg-card: #21262d;
+    --text-main: #e6edf3;
+    --text-muted: #8b949e;
+    --border-color: #30363d;
+    
+    --color-open: #f85149;
+    --color-progress: #e3b341;
+    --color-closed: #3fb950;
+    
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.2);
+    --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+body.light-theme {
+    /* Светлая тема */
+    --bg-main: #f6f8fa;
+    --bg-panel: #ffffff;
+    --bg-card: #ffffff;
+    --text-main: #24292f;
+    --text-muted: #57606a;
+    --border-color: #d0d7de;
+    
+    --color-open: #cf222e;
+    --color-progress: #9a6700;
+    --color-closed: #1a7f37;
+    
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================
+   БАЗА
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center; /* Центрируем контент по горизонтали */
+    padding: 2rem; /* Отступы от краев экрана */
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* =========================================
+   МАКЕТ (ЦЕНТРИРОВАННЫЙ)
+   ========================================= */
+.app-wrapper {
+    display: grid;
+    grid-template-columns: 280px 1fr; /* Левая панель и доска */
+    gap: 2rem;
+    width: 100%;
+    max-width: 1400px; /* Ограничение ширины для больших мониторов */
+    height: calc(100vh - 4rem); /* Высота с учетом padding у body */
+}
+
+/* =========================================
+   ЛЕВАЯ ПАНЕЛЬ (ПРОЕКТЫ)
+   ========================================= */
+.projects-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+}
+
+.panel-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.panel-header h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+}
+
+.btn-icon:hover { 
+    color: var(--text-main); 
+    background-color: var(--bg-card);
+    transform: scale(1.05);
+}
+
+.project-list {
+    list-style: none;
+    padding: 1rem;
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.project-list li {
+    padding: 12px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    border: 1px solid transparent;
+}
+
+.project-list li:hover {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+}
+
+/* Активный проект */
+.project-list li.active {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border-color: var(--border-color);
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 #238636; /* Зеленая полоска слева */
+}
+
+.panel-footer {
+    padding: 1.5rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.back-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+}
+.back-link:hover { color: var(--text-main); }
+
+/* =========================================
+   ПРАВАЯ ЧАСТЬ (ДОСКА)
+   ========================================= */
+.board-area {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+.board-header {
+    padding: 0 0 1.5rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.board-header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+/* Кнопки */
+.btn { 
+    padding: 10px 18px; 
+    border-radius: 8px; 
+    border: none; 
+    cursor: pointer; 
+    font-weight: 600; 
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.btn-primary { 
+    background-color: #238636; 
+    color: white; 
+}
+.btn-primary:hover { 
+    background-color: #2ea043; 
+    transform: translateY(-1px);
+}
+
+.theme-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.theme-btn:hover {
+    background: var(--border-color);
+}
+
+/* =========================================
+   КАНБАН-ДОСКА
+   ========================================= */
+.kanban-board {
+    display: flex;
+    gap: 1.5rem;
+    flex: 1;
+    overflow-x: auto;
+    align-items: stretch; /* Колонки растягиваются на всю высоту */
+    padding-bottom: 1rem; /* Место для скроллбара */
+}
+
+.kanban-column {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    min-width: 300px;
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-card);
+}
+
+.column-header {
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.column-header h3 { 
+    font-size: 0.95rem; 
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+}
+
+.badge {
+    background: var(--bg-card);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+}
+
+.cards-container {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* Заглушка для пустых колонок */
+.cards-container:empty::after {
+    content: "Нет багов";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-style: italic;
+    opacity: 0.5;
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    margin-top: 1rem;
+}
+
+/* =========================================
+   КАРТОЧКА БАГА
+   ========================================= */
+.bug-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--color-open);
+    border-radius: 8px;
+    padding: 1.2rem;
+    cursor: grab;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.bug-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+    border-color: #8b949e;
+}
+
+.bug-card h3 { 
+    font-size: 1rem; 
+    margin-bottom: 0.8rem; 
+    line-height: 1.4; 
+    font-weight: 500;
+}
+
+.bug-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+/* Цвета карточек по статусу (левая полоска) */
+[data-status="open"] .bug-card { border-left-color: var(--color-open); }
+[data-status="in-progress"] .bug-card { border-left-color: var(--color-progress); }
+[data-status="closed"] .bug-card { border-left-color: var(--color-closed); }
+
+/* =========================================
+   СКРОЛЛБАР (Красивый)
+   ========================================= */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #8b949e;
+}
+
+/* =========================================
+   АДАПТИВНОСТЬ (Для мобильных)
+   ========================================= */
+@media (max-width: 900px) {
+    body {
+        padding: 1rem;
+    }
+
+    .app-wrapper {
+        grid-template-columns: 1fr; /* Все в одну колонку */
+        grid-template-rows: auto 1fr;
+        height: calc(100vh - 2rem);
+        gap: 1rem;
+    }
+
+    .projects-panel {
+        max-height: 200px; /* Ограничиваем высоту панели на телефоне */
+    }
+
+    .kanban-board {
+        flex-direction: row; 
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+    }
+
+    .kanban-column {
+        min-width: 280px;
+    }
+}
