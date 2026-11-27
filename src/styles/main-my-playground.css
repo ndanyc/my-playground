@@ -17,6 +17,8 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: #fff;
   background-attachment: fixed; 
+  display: flex;
+  flex-direction: column; /* Выстраиваем элементы друг под другом */
 }
 
 /* =========================================
@@ -236,6 +238,70 @@ h2 {
 footer {
   text-align: center;
   padding: 2rem;
+}
+
+/* =========================================
+   СТИЛИ ДЛЯ СТРАНИЦЫ ПРОЕКТОВ
+   ========================================= */
+.projects-section {
+    padding-top: 2rem;
+}
+
+.projects-section h2 {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.projects-section > p {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Карточка проекта */
+.project-card {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Легкий подскок при наведении */
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.project-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.project-card p {
+    flex-grow: 1; /* Текст занимает свободное место, выталкивая кнопку вниз */
+    margin-bottom: 1.5rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Теги технологий */
+.project-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.project-tags span {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* Кнопка в карточке */
+.project-card .button {
+    text-align: center;
+    width: 100%;
 }
 
 /* =========================================
